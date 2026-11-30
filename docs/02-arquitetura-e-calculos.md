@@ -32,3 +32,7 @@ Q consolidada é ponderada pelo tempo ideal; em mix de produtos pode diferir da 
 ## Bloqueios
 
 Vazios de contagem, referência incompleta, tempos impossíveis, falta de conferência, PNC sem destinação, retrabalho maior que aprovadas, desempenho acima de 100% e duplicidades bloqueiam o recorte. Desempenho acima de 100% permanece visível para diagnóstico, sem corte artificial. O global usa apenas recortes válidos e informa a cobertura. Recorte validado sem produção mantém seu planejado no denominador.
+
+## Dossiês PNC na versão 1.2
+
+`src/domain/pnc.mjs` projeta apenas os destinos encerrados sobre os apontamentos. Sem dossiê, saldo técnico aberto ou divergência do retrato de origem, o recorte é bloqueado no motor. `src/components/PncControl.jsx` apresenta a interface. O Laboratório OEE continua independente e explicitamente simulado.

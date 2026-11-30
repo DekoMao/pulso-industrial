@@ -1,5 +1,6 @@
 export function calculate(r, p) {
   const errors = [];
+  if (r.pncTechnicalError) errors.push(r.pncTechnicalError);
   const fields = [
     "approved",
     "scrap",
