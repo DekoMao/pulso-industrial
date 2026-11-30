@@ -1,0 +1,166 @@
+{
+  "products": [
+    {
+      "code": "DM01",
+      "name": "Carcaça técnica",
+      "cycle": 27,
+      "cavities": 4,
+      "cost": 0.72
+    },
+    {
+      "code": "DM02",
+      "name": "Tampa de proteção",
+      "cycle": 32,
+      "cavities": 2,
+      "cost": 0.93
+    },
+    {
+      "code": "DM03",
+      "name": "Suporte injetado",
+      "cycle": 24,
+      "cavities": 1,
+      "cost": 0.48
+    }
+  ],
+  "records": [
+    {
+      "id": "D1-1-1",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "1ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "approved": 3410,
+      "scrap": 69,
+      "pnc": 8,
+      "reworkedApproved": 2,
+      "pncGood": 2,
+      "pncReworked": 2,
+      "pncDiscarded": 4,
+      "planned": 500,
+      "stops": 49,
+      "verified": true,
+      "observed": null,
+      "source": "Cenário simulado determinístico"
+    },
+    {
+      "id": "D1-1-2",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "2ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "approved": 3338,
+      "scrap": 71,
+      "pnc": 9,
+      "reworkedApproved": 2,
+      "pncGood": 3,
+      "pncReworked": 3,
+      "pncDiscarded": 3,
+      "planned": 495,
+      "stops": 58,
+      "verified": true,
+      "observed": null,
+      "source": "Cenário simulado determinístico"
+    },
+    {
+      "id": "D1-1-3",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "3ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "approved": 2915,
+      "scrap": 65,
+      "pnc": 10,
+      "reworkedApproved": 2,
+      "pncGood": 3,
+      "pncReworked": 3,
+      "pncDiscarded": 4,
+      "planned": 445,
+      "stops": 67,
+      "verified": true,
+      "observed": null,
+      "source": "Cenário simulado determinístico"
+    }
+  ],
+  "scraps": [
+    {
+      "id": "SD1-1-1",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "1ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "reason": "Mancha superficial",
+      "code": "DEMO",
+      "quantity": 69,
+      "cost": 0.72,
+      "source": "Simulado; scrap original, destinos PNC separados"
+    },
+    {
+      "id": "SD1-1-2",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "2ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "reason": "Rebarba",
+      "code": "DEMO",
+      "quantity": 71,
+      "cost": 0.72,
+      "source": "Simulado; scrap original, destinos PNC separados"
+    },
+    {
+      "id": "SD1-1-3",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "3ºT",
+      "product": "DM01",
+      "name": "Carcaça técnica",
+      "reason": "Outros",
+      "code": "DEMO",
+      "quantity": 65,
+      "cost": 0.72,
+      "source": "Simulado; scrap original, destinos PNC separados"
+    }
+  ],
+  "events": [
+    {
+      "id": "PD1-1-1",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "1ºT",
+      "minutes": 49,
+      "code": "SIM",
+      "reason": "Parada simulada",
+      "start": null,
+      "end": null,
+      "source": "Duração simulada; sem horários observados"
+    },
+    {
+      "id": "PD1-1-2",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "2ºT",
+      "minutes": 58,
+      "code": "SIM",
+      "reason": "Parada simulada",
+      "start": null,
+      "end": null,
+      "source": "Duração simulada; sem horários observados"
+    },
+    {
+      "id": "PD1-1-3",
+      "date": "2025-04-01",
+      "machine": "S01",
+      "shift": "3ºT",
+      "minutes": 67,
+      "code": "SIM",
+      "reason": "Parada simulada",
+      "start": null,
+      "end": null,
+      "source": "Duração simulada; sem horários observados"
+    }
+  ]
+}
