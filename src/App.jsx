@@ -35,11 +35,14 @@ import {
 } from "./components/ui.jsx";
 import Simulator from "./components/Simulator.jsx";
 import Button from "./components/Button.jsx";
+import PncControl from "./components/PncControl.jsx";
+import { projectPnc, seedDemoCases, validatePncImport } from "./domain/pnc.mjs";
 const tabs = [
   ["dashboard", "Visão operacional", LayoutDashboard],
   ["registros", "Bases de dados", Database],
   ["cadastros", "Cadastros", Settings2],
   ["simulador", "Laboratório OEE", SlidersHorizontal],
+  ["pnc", "PNC e disposição", ClipboardCheck],
   ["acoes", "Plano de ações", ClipboardCheck],
   ["metodo", "Método e integridade", BookOpen],
 ];
@@ -86,9 +89,15 @@ export default function App() {
     [toast, setToast] = useState(""),
     [modal, setModal] = useState(null),
     [saveError, setSaveError] = useState("");
+  const [pncCases, setPncCases] = useState(
+    () =>
+      read("pulso-v12-pnc", null) ??
+      seedDemoCases(data.records, demo().records),
+  );
   const upload = useRef();
   useEffect(() => {
     try {
+      localStorage.setItem("pulso-v12-pnc", JSON.stringify(pncCases));
       localStorage.setItem("rgsp039-v1-data", JSON.stringify(data));
       localStorage.setItem("rgsp039-v1-actions", JSON.stringify(actions));
       setSaveError("");
@@ -97,7 +106,7 @@ export default function App() {
         "Armazenamento local indisponível. Exporte uma cópia JSON para preservar as alterações.",
       );
     }
-  }, [data, actions]);
+  }, [data, actions, pncCases]);
   useEffect(() => {
     if (toast) {
       const t = setTimeout(() => setToast(""), 6000);
@@ -115,7 +124,7 @@ export default function App() {
     (product === "Todos" || r.product === product) &&
     (!from || r.date >= from) &&
     (!to || r.date <= to);
-  const records = source.records.filter(matches),
+  const records = projectPnc(source.records, pncCases).filter(matches),
     scraps = source.scraps.filter(matches),
     events = source.events.filter(
       (r) =>
@@ -207,7 +216,13 @@ export default function App() {
           "planned",
           "stops",
         ])
-          r[k] = f[k] === "" ? null : +f[k];
+          r[k] =
+            f[k] === ""
+              ? ["pncGood", "pncReworked", "pncDiscarded"].includes(k) &&
+                Number(f.pnc) === 0
+                ? 0
+                : null
+              : +f[k];
         setData({
           ...data,
           records: modal?.id
@@ -228,7 +243,11 @@ export default function App() {
       if (file.size > 15e6) throw Error("Limite de importação: 15 MB.");
       const x = JSON.parse(await file.text());
       validateImport(x);
+      const incomingPnc = x.pncCases
+        ? validatePncImport({ schemaVersion: 1, cases: x.pncCases })
+        : null;
       setData(x);
+      if (incomingPnc) setPncCases(incomingPnc);
       switchBase("demo");
       setToast("Base de trabalho importada. Revise os resultados na apuração.");
     } catch (err) {
@@ -292,7 +311,7 @@ export default function App() {
           <span>
             Wanderley Uchôa<small>Projetos independentes</small>
           </span>
-          <span className="version">v1.1</span>
+          <span className="version">v1.2</span>
         </div>
       </aside>
       <div className="workspace">
@@ -323,7 +342,14 @@ export default function App() {
                     "PulsoIndustrial_" +
                       (base === "historical" ? "historico" : "base-trabalho") +
                       ".json",
-                    JSON.stringify(source, null, 2),
+                    JSON.stringify(
+                      {
+                        ...source,
+                        pncCases: base === "historical" ? [] : pncCases,
+                      },
+                      null,
+                      2,
+                    ),
                   )
                 }
               >
@@ -683,12 +709,12 @@ export default function App() {
                       <b>
                         {base === "historical"
                           ? "Sem taxa mensal de scrap ou OEE validado"
-                          : "PNC pendente bloqueia o recorte"}
+                          : "PNC sem encerramento bloqueia o recorte"}
                       </b>
                       <small>
                         {base === "historical"
                           ? "Aprovadas parciais não formam o denominador do scrap mensal."
-                          : "Destinos não somam novas peças; retrabalho não conta como boa na primeira passagem."}
+                          : "Consulte PNC e disposição. Julgamento, execução, reinspeção e liberação têm registros separados."}
                       </small>
                     </span>
                   </div>
@@ -865,6 +891,14 @@ export default function App() {
             </Panel>
           )}
           {tab === "simulador" && <Simulator />}
+          {tab === "pnc" && (
+            <PncControl
+              records={data.records}
+              cases={pncCases}
+              onChange={setPncCases}
+              notify={setToast}
+            />
+          )}
           {tab === "acoes" && (
             <>
               <div className="notice">
@@ -1043,8 +1077,9 @@ export default function App() {
                     retrabalhadas + PNC confirmadas boas sem retrabalho.
                   </li>
                   <li>
-                    PNC original = boas sem retrabalho + retrabalhadas +
-                    descartadas + pendentes.
+                    PNC original = conformes liberadas sem retrabalho +
+                    retrabalhadas e liberadas + descartadas com confirmação +
+                    sem encerramento.
                   </li>
                   <li>
                     O scrap do dashboard é o descarte original registrado;
@@ -1063,8 +1098,9 @@ export default function App() {
                     o recorte.
                   </li>
                   <li>
-                    PNC pendente, tempos inconsistentes, cadastro incompleto e
-                    desempenho acima de 100% bloqueiam o recorte.
+                    PNC sem dossiê ou sem encerramento técnico, tempos
+                    inconsistentes, cadastro incompleto e desempenho acima de
+                    100% bloqueiam o recorte.
                   </li>
                   <li>
                     Um produto por turno nesta versão. Mais de um exige dividir
@@ -1201,7 +1237,9 @@ export default function App() {
               ) : (
                 <>
                   <p className="muted">
-                    O apontamento registra contagens. O registro de scrap e o
+                    O apontamento registra contagens. Os destinos PNC são
+                    controlados na tela PNC e disposição; os valores anteriores
+                    são preservados para referência. O registro de scrap e o
                     registro de paradas são bases independentes, importadas via
                     JSON; este formulário não cria eventos nessas bases.
                   </p>
@@ -1256,6 +1294,16 @@ export default function App() {
                         key={k}
                         name={k}
                         label={l}
+                        readOnly={[
+                          "pncGood",
+                          "pncReworked",
+                          "pncDiscarded",
+                        ].includes(k)}
+                        title={
+                          ["pncGood", "pncReworked", "pncDiscarded"].includes(k)
+                            ? "Registre os destinos na tela PNC e disposição"
+                            : undefined
+                        }
                         type="number"
                         min="0"
                         step={["planned", "stops"].includes(k) ? "any" : "1"}

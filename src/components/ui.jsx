@@ -161,6 +161,7 @@ export function DataTable({ rows, type, page, setPage, edit }) {
               ["machine", "Máquina"],
               ["shift", "Turno"],
               ["status", "Conferência"],
+              ["pncTraceability", "PNC / rastreabilidade"],
               ["oee", "OEE"],
             ]
           : [
