@@ -23,3 +23,10 @@
 ## 1.0.0 — Reconstrução RGSP039
 
 Dashboard, bases, cadastros, laboratório OEE, PNC/retrabalho, ações e persistência local.
+
+## 1.3.0 — 2026-12-01
+
+- Demonstração guiada SIM-PESO-001: cinco pesos, especificação/revisão, segregação, julgamento e confirmação de descarte.
+- Consulta por lote recupera responsável informado, critério, justificativa e histórico; exportação de evidências em JSON.
+- Progresso separado das bases atuais, com armazenamento local e reinício confirmado.
+- Testes cobrem balanço, bloqueios de transição e persistência do dossiê.

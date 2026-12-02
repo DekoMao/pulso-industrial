@@ -17,7 +17,7 @@
     "vite": "^6.0.0",
     "prettier": "^3.5.0"
   },
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Laborat\u00f3rio demonstrativo de OEE, scrap e downtime",
   "license": "MIT",
   "engines": {

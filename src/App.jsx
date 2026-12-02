@@ -35,6 +35,7 @@ import {
 } from "./components/ui.jsx";
 import Simulator from "./components/Simulator.jsx";
 import Button from "./components/Button.jsx";
+import PncDemo from "./components/PncDemo.jsx";
 import PncControl from "./components/PncControl.jsx";
 import { projectPnc, seedDemoCases, validatePncImport } from "./domain/pnc.mjs";
 const tabs = [
@@ -43,6 +44,7 @@ const tabs = [
   ["cadastros", "Cadastros", Settings2],
   ["simulador", "Laboratório OEE", SlidersHorizontal],
   ["pnc", "PNC e disposição", ClipboardCheck],
+  ["demo-pnc", "Demonstração PNC", ClipboardCheck],
   ["acoes", "Plano de ações", ClipboardCheck],
   ["metodo", "Método e integridade", BookOpen],
 ];
@@ -311,7 +313,7 @@ export default function App() {
           <span>
             Wanderley Uchôa<small>Projetos independentes</small>
           </span>
-          <span className="version">v1.2</span>
+          <span className="version">v1.3</span>
         </div>
       </aside>
       <div className="workspace">
@@ -891,6 +893,7 @@ export default function App() {
             </Panel>
           )}
           {tab === "simulador" && <Simulator />}
+          {tab === "demo-pnc" && <PncDemo />}
           {tab === "pnc" && (
             <PncControl
               records={data.records}

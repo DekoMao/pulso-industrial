@@ -114,3 +114,7 @@ Código e documentação original: [MIT](LICENSE). Dependências conservam suas 
 ### Controle de PNC — demonstração v1.2
 
 ![Dossiê simulado de PNC e histórico de movimentações](assets/pulso-pnc-v1.2.jpg)
+
+## Demonstração de PNC por lote (v1.3)
+
+No menu **Demonstração PNC**, acompanhe cinco peças com peso fora da especificação até a consulta do julgamento. O caso é simulado, separado das bases atuais, e exporta medições e histórico em JSON. [Guia do caso e limites](docs/07-demonstracao-pnc-peso.md).
